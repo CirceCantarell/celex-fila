@@ -1,20 +1,20 @@
-const jwt = require('jsonwebtoken');
+const tokens = require('../services/tokens');
 
 function requiereLogin(req, res, next) {
-  const token = req.cookies.token;
-  if (!token) return res.status(401).json({ error: 'Inicia sesión' });
+  const token = req.cookies && req.cookies.token;
+  if (!token) return res.status(401).json({ error: 'Necesitas iniciar sesión.' });
   try {
-    req.usuario = jwt.verify(token, process.env.JWT_SECRET);
+    req.usuario = tokens.verificar(token);
     next();
-  } catch {
-    res.status(401).json({ error: 'Sesión inválida o vencida' });
+  } catch (e) {
+    res.status(401).json({ error: 'Sesión no válida o vencida.' });
   }
 }
 
 function requiereRol(...roles) {
   return (req, res, next) => {
-    if (!roles.includes(req.usuario.rol)) {
-      return res.status(403).json({ error: 'No tienes permiso' });
+    if (!req.usuario || !roles.includes(req.usuario.rol)) {
+      return res.status(403).json({ error: 'No tienes permiso para esto.' });
     }
     next();
   };

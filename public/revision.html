@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscribe | Revisión de documentos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-activo="documentos">
+  <div class="app">
+    <aside id="lateral"></aside>
+    <main class="contenido">
+      <div class="fila-titulo" style="margin-top:0">
+        <h1 style="margin:0">Revisión de documentos</h1>
+        <button class="btn btn-sec btn-mini" type="button" id="liberar">Liberar lugares vencidos</button>
+      </div>
+      <p class="intro dim">Aquí solo están las personas preinscritas. Al aprobar todos sus documentos pasan a "Inscritos".</p>
+      <p id="msg" class="mensaje" hidden></p>
+
+      <div class="pestanas" role="tablist" id="pestanas">
+        <button type="button" role="tab" class="pestana activa" data-tab="revisar">Por revisar <span class="contador" id="c-revisar">0</span></button>
+        <button type="button" role="tab" class="pestana" data-tab="incompletos">Faltan documentos <span class="contador" id="c-incompletos">0</span></button>
+        <button type="button" role="tab" class="pestana" data-tab="liberados">Lugar liberado <span class="contador" id="c-liberados">0</span></button>
+      </div>
+      <div class="filtros">
+        <div class="campo"><label for="buscar">Buscar</label><input id="buscar" type="search" placeholder="Nombre, correo, boleta o folio" autocomplete="off"></div>
+        <div class="campo"><label for="grupo">Grupo</label><select id="grupo"><option value="">Todos los grupos</option></select></div>
+      </div>
+      <div id="lista"></div>
+      <p id="vacio" class="vacio" hidden></p>
+      <p><button class="btn btn-sec btn-mini" type="button" id="mas" hidden>Mostrar más</button></p>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/revision.js"></script>
+</body>
+</html>

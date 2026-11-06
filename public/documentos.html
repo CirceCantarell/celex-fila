@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscribe | Documentos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-activo="documentos">
+  <div class="app">
+    <aside id="lateral"></aside>
+    <main class="contenido">
+      <h1>Documentos</h1>
+      <p class="intro dim" id="intro">Revisando tu preinscripción…</p>
+      <div id="aviso" class="ventana-aviso" hidden></div>
+      <p id="msg" class="mensaje" hidden></p>
+      <article class="tarjeta ancho" id="hoja-caja" hidden>
+        <h3>Paso 1: imprime tu hoja de registro</h3>
+        <p>Imprímela, llénala a mano y fírmala. Después súbela aquí abajo para que la administración la selle.</p>
+        <p><a class="btn btn-mini" href="hoja.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Abrir hoja de registro</a></p>
+      </article>
+      <div class="rejilla" id="docs" style="margin-top:16px"></div>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/documentos.js"></script>
+</body>
+</html>

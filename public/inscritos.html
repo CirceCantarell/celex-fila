@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscribe | Inscritos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-activo="inscripcion">
+  <div class="app">
+    <aside id="lateral"></aside>
+    <main class="contenido">
+      <h1>Inscritos</h1>
+      <p class="intro dim">Personas con todos sus documentos aprobados, organizadas por grupo.</p>
+      <div class="filtros">
+        <div class="campo"><label for="buscar">Buscar</label><input id="buscar" type="search" placeholder="Nombre, correo, boleta o folio" autocomplete="off"></div>
+        <div class="campo"><label for="grupo">Grupo</label><select id="grupo"><option value="">Todos los grupos</option></select></div>
+      </div>
+      <p id="resumen" class="dim"></p>
+      <div id="grupos"></div>
+      <p id="vacio" class="vacio" hidden></p>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/inscritos.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscribe | Mis grupos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <aside id="lateral"></aside>
+    <main class="contenido">
+      <section id="vista-lista">
+        <h1>Mis grupos</h1>
+        <p class="intro dim">Elige un grupo para ver a sus alumnos y capturar calificaciones.</p>
+        <div id="grupos" class="rejilla-grupos"></div>
+        <p id="vacio" class="vacio" hidden>Todavía no tienes grupos asignados. El administrador los asigna.</p>
+      </section>
+
+      <section id="vista-grupo" hidden>
+        <p><button type="button" id="volver" class="btn btn-sec btn-mini">Volver a mis grupos</button></p>
+        <h1 id="titulo-grupo"></h1>
+        <p class="intro dim" id="sub-grupo"></p>
+        <article class="tarjeta ancho tabla-caja">
+          <table class="tabla">
+            <thead><tr><th>Alumno</th><th>Boleta</th><th>Beca</th><th>Calificación (0 a 100)</th><th>Resultado</th></tr></thead>
+            <tbody id="alumnos"></tbody>
+          </table>
+          <p id="sin-alumnos" class="vacio" hidden>Todavía no hay alumnos inscritos en este grupo.</p>
+        </article>
+        <ul id="errores" class="errores"></ul>
+        <div class="acciones"><button type="button" class="btn" id="guardar">Guardar calificaciones</button></div>
+        <p id="msg" class="mensaje" hidden></p>
+      </section>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/docente.js"></script>
+</body>
+</html>

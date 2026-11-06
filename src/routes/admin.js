@@ -1,0 +1,26 @@
+const express = require('express');
+const pool = require('../db');
+const crearGrupoRepository = require('../repositories/grupoRepository');
+const crearGrupoService = require('../services/grupoService');
+const crearGrupoController = require('../controllers/grupoController');
+const crearPeriodoRepository = require('../repositories/periodoRepository');
+const crearPeriodoService = require('../services/periodoService');
+const crearPeriodoController = require('../controllers/periodoController');
+const documentoController = require('./documentoRutas').admin;
+const { requiereLogin, requiereRol } = require('../middleware/auth');
+
+const c = crearGrupoController(crearGrupoService({ repo: crearGrupoRepository(pool) }));
+const p = crearPeriodoController(crearPeriodoService({ repo: crearPeriodoRepository(pool) }));
+const router = express.Router();
+router.use(requiereLogin, requiereRol('administrador'));
+router.get('/docentes', c.docentes);
+router.get('/grupos', c.grupos);
+router.post('/grupos', c.crear);
+router.patch('/grupos/:id/docente', c.asignarDocente);
+router.get('/periodos', p.listar);
+router.post('/periodos', p.crear);
+router.get('/inscripciones', documentoController.panel);
+router.post('/documentos/:id/revisar', documentoController.revisar);
+router.post('/liberar-vencidas', documentoController.liberarVencidas);
+router.patch('/periodos/:id/cerrar', documentoController.cerrarPeriodo);
+module.exports = router;

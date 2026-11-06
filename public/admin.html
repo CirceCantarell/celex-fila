@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscribe | Administración</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-activo="inicio">
+  <div class="app">
+    <aside id="lateral"></aside>
+    <main class="contenido">
+      <h1>Panel de administración</h1>
+      <p class="intro dim">Crea periodos y grupos. Los documentos se revisan en "Revisión de documentos" y las personas inscritas están en "Inscritos".</p>
+
+      <article class="tarjeta ancho">
+        <h3>Periodos de inscripción</h3>
+        <form id="form-periodo" novalidate>
+          <div class="rejilla-form">
+            <div><label for="p-nombre">Nombre del periodo</label><input id="p-nombre" type="text" placeholder="2026-B" maxlength="60"></div>
+            <div><label for="p-abre">Abre</label><input id="p-abre" type="datetime-local"></div>
+            <div><label for="p-cierra">Cierra</label><input id="p-cierra" type="datetime-local"></div>
+          </div>
+          <ul id="errores-periodo" class="errores"></ul>
+          <div class="acciones"><button class="btn" type="submit" id="crear-periodo">Crear periodo</button></div>
+          <p id="msg-periodo" class="mensaje" hidden></p>
+        </form>
+        <div class="tabla-caja" style="margin-top:12px">
+          <table class="tabla">
+            <thead><tr><th>Periodo</th><th>Abre</th><th>Cierra</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="periodos"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="fila-titulo"><h2>Grupos</h2></div>
+      <article class="tarjeta ancho">
+        <h3>Nuevo grupo</h3>
+        <form id="form-grupo" novalidate>
+          <div class="rejilla-form">
+            <div><label for="curso">Idioma</label><select id="curso"></select></div>
+            <div><label for="nivel">Nivel</label><select id="nivel"></select></div>
+            <div><label for="letra">Grupo (letra)</label><input id="letra" type="text" maxlength="3" placeholder="A"></div>
+            <div><label for="modalidad">Modalidad</label>
+              <select id="modalidad"><option value="intensivo">Intensivo (lun a vie, 1 mes)</option><option value="sabatino">Sabatino (sábados, 2 meses)</option></select></div>
+            <div id="bloque-hora"><label for="hora">Hora de inicio (2 horas)</label><select id="hora"></select></div>
+            <div><label for="fecha">Fecha de inicio</label><input id="fecha" type="date"></div>
+            <div><label for="cupo">Cupo total</label><input id="cupo" type="number" min="1" max="60" value="20"></div>
+            <div><label for="docente">Docente</label><select id="docente"></select></div>
+          </div>
+          <p class="dim" style="margin:8px 0 0">Becas: máximo 2 por grupo. Sabatino: siempre de 11:00 a 16:00.</p>
+          <ul id="errores" class="errores"></ul>
+          <div class="acciones"><button class="btn" type="submit" id="crear">Crear grupo</button></div>
+          <p id="msg" class="mensaje" hidden></p>
+        </form>
+      </article>
+
+      <article class="tarjeta ancho tabla-caja" style="margin-top:16px">
+        <table class="tabla">
+          <thead><tr><th>Grupo</th><th>Modalidad</th><th>Horario</th><th>Inicio</th><th>Cupo</th><th>Becas</th><th>Docente</th></tr></thead>
+          <tbody id="grupos"></tbody>
+        </table>
+        <p id="vacio" class="vacio" hidden>Todavía no hay grupos.</p>
+      </article>
+
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

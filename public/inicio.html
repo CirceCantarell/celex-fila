@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscribe | Inicio</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-activo="inicio">
+  <div class="app">
+    <aside id="lateral"></aside>
+    <main class="contenido">
+      <h1 id="saludo">Hola</h1>
+      <p class="intro dim" id="subtitulo"></p>
+
+      <div class="rejilla">
+        <article class="tarjeta"><h3>Mis datos</h3><div id="datos"></div></article>
+        <article class="tarjeta tarjeta-destacada">
+          <h3>Fila virtual</h3>
+          <p id="fila-texto">Revisando tu periodo de inscripción…</p>
+          <p><span class="pastilla pastilla-amarilla" id="fila-pastilla">…</span></p>
+          <p><a class="btn btn-mini" href="fila.html" style="text-decoration:none;display:inline-block">Ir a la fila</a></p>
+        </article>
+        <article class="tarjeta">
+          <h3>Mi preinscripción</h3>
+          <div id="inscripcion"><p>Aún no tienes una preinscripción registrada.</p>
+          <p><span class="pastilla">Sin preinscripción</span></p></div>
+        </article>
+      </div>
+
+      <h2>Documentos</h2>
+      <div class="rejilla rejilla-docs" id="docs"></div>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>

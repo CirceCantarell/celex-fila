@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoja de registro | Inscribe</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/hoja.css">
+</head>
+<body class="hoja-pagina">
+  <div class="no-imprimir barra-hoja">
+    <button class="btn" type="button" id="imprimir">Imprimir</button>
+    <a href="documentos.html">Volver a mis documentos</a>
+  </div>
+  <p id="error" class="mensaje mal" hidden></p>
+  <section class="hoja" id="hoja" hidden>
+    <header>
+      <h1>Hoja de registro</h1>
+      <p>Fila Virtual CELEX · ESIME Culhuacán</p>
+    </header>
+    <div class="hoja-cabeza">
+      <dl>
+        <dt>Folio</dt><dd id="h-folio"></dd>
+        <dt>Periodo</dt><dd id="h-periodo"></dd>
+        <dt>Nombre</dt><dd id="h-nombre"></dd>
+        <dt>Correo</dt><dd id="h-correo"></dd>
+        <dt>Boleta</dt><dd id="h-boleta"></dd>
+        <dt>Carrera</dt><dd id="h-carrera"></dd>
+        <dt>Teléfono</dt><dd id="h-telefono"></dd>
+        <dt>Beca</dt><dd id="h-beca"></dd>
+      </dl>
+      <img id="h-qr" alt="Código QR de la preinscripción" width="130" height="130" hidden>
+    </div>
+    <h2>Grupos preinscritos</h2>
+    <table class="tabla">
+      <thead><tr><th>Idioma y nivel</th><th>Grupo</th><th>Modalidad</th><th>Horario</th><th>Inicio</th></tr></thead>
+      <tbody id="h-grupos"></tbody>
+    </table>
+    <div class="firmas">
+      <div><span></span>Firma de la persona</div>
+      <div><span></span>Sello de la administración</div>
+    </div>
+    <p class="nota-hoja">Llena a mano, firma y súbela en la sección Documentos dentro del plazo.</p>
+  </section>
+  <script src="js/api.js"></script>
+  <script src="js/hoja.js"></script>
+</body>
+</html>

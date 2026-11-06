@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscribe | Fila virtual</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-activo="fila">
+  <div class="app">
+    <aside id="lateral"></aside>
+    <main class="contenido">
+      <h1>Fila virtual</h1>
+      <p class="intro dim" id="subtitulo">Toma tu turno y espera sin madrugar.</p>
+      <article class="tarjeta ancho fila-centro" id="caja"><p>Cargando…</p></article>
+      <p id="error" class="mensaje mal" hidden></p>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/fila.js"></script>
+</body>
+</html>

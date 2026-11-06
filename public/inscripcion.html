@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscribe | Preinscripción</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-activo="inscripcion">
+  <div class="app">
+    <aside id="lateral"></aside>
+    <main class="contenido">
+      <h1>Preinscripción</h1>
+
+      <section id="sin-turno" hidden>
+        <article class="tarjeta ancho fila-centro">
+          <h3 id="sin-turno-titulo">Necesitas tu turno</h3>
+          <p id="sin-turno-texto">Para preinscribirte primero toma tu turno en la fila virtual.</p>
+          <div class="centrar-botones"><a class="btn" href="fila.html" id="sin-turno-enlace">Ir a la fila virtual</a></div>
+        </article>
+      </section>
+
+      <section id="paso-elegir" hidden>
+        <p class="intro dim">Elige tus grupos: máximo uno por idioma, sin que se traslapen en horario y siempre que hayas aprobado el nivel anterior.
+          Te quedan <b id="tiempo" class="cuenta-mini">--:--</b> de tu turno.</p>
+        <div id="oferta"></div>
+        <ul id="errores-elegir" class="errores"></ul>
+        <div class="acciones"><button type="button" class="btn" id="revisar">Revisar mi preinscripción</button></div>
+      </section>
+
+      <section id="paso-revisar" hidden>
+        <article class="tarjeta ancho">
+          <h3>Revisa tu preinscripción</h3>
+          <div id="datos-persona"></div>
+          <h3 style="margin-top:14px">Grupos elegidos</h3>
+          <div class="tabla-caja"><table class="tabla"><thead><tr><th>Grupo</th><th>Modalidad</th><th>Horario</th><th>Inicia</th><th>Docente</th></tr></thead><tbody id="resumen"></tbody></table></div>
+          <label class="opcion" id="etiqueta-beca" style="margin-top:14px" hidden>
+            <input type="checkbox" id="con-beca"><span class="punto"></span>
+            <span><b>Solicitar beca</b><small>Se confirma con tu kardex en el paso de documentos (máx. 2 becas por grupo). Con beca no pagas.</small></span>
+          </label>
+          <ul id="errores-revisar" class="errores"></ul>
+          <div class="acciones">
+            <button type="button" class="btn" id="confirmar">Confirmar preinscripción</button>
+            <button type="button" class="btn btn-sec" id="volver">Cambiar grupos</button>
+          </div>
+        </article>
+      </section>
+
+      <section id="paso-listo" hidden>
+        <article class="tarjeta ancho tarjeta-turno fila-centro">
+          <div class="turno-etiqueta">Preinscripción registrada</div>
+          <div class="turno-numero" id="folio" style="font-size:52px"></div>
+          <p id="listo-periodo"></p>
+          <div class="tabla-caja" style="text-align:left"><table class="tabla"><tbody id="listo-grupos"></tbody></table></div>
+          <div class="centrar-botones"><a class="btn" href="inicio.html">Ir a mi inicio</a></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/inscripcion.js"></script>
+</body>
+</html>

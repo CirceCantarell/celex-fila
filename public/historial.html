@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscribe | Historial</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-activo="historial">
+  <div class="app">
+    <aside id="lateral"></aside>
+    <main class="contenido">
+      <h1>Historial</h1>
+      <p class="intro dim">Tus cursos y calificaciones. Se aprueba con 80 o más.</p>
+      <article class="tarjeta ancho tabla-caja">
+        <table class="tabla">
+          <thead><tr><th>Curso</th><th>Periodo</th><th>Calificación</th><th>Resultado</th></tr></thead>
+          <tbody id="filas"></tbody>
+        </table>
+        <p id="vacio" class="vacio" hidden>Todavía no tienes calificaciones registradas.</p>
+      </article>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/historial.js"></script>
+</body>
+</html>
