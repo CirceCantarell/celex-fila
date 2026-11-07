@@ -24,11 +24,11 @@ function crearAlmacenamientoSupabase({ url, llave, bucket = 'documentos', fetchF
     nombre: 'supabase',
     async guardar(r, buffer, mime) {
       const res = await fetchFn(`${base}/${r}`, { method: 'POST', headers: { ...cabeceras, 'Content-Type': mime, 'x-upsert': 'false' }, body: buffer });
-      if (!res.ok) throw new Error(`Supabase Storage respondio ${res.status}`);
+      if (!res.ok) throw new Error(`Supabase Storage respondio ${res.status}: ${(await res.text().catch(() => '')).slice(0, 300)} (bucket: ${bucket})`);
     },
     async leer(r) {
       const res = await fetchFn(`${base}/${r}`, { headers: cabeceras });
-      if (!res.ok) throw new Error(`Supabase Storage respondio ${res.status}`);
+      if (!res.ok) throw new Error(`Supabase Storage respondio ${res.status}: ${(await res.text().catch(() => '')).slice(0, 300)} (bucket: ${bucket})`);
       return Buffer.from(await res.arrayBuffer());
     }
   };
