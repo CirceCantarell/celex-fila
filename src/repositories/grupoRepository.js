@@ -23,7 +23,7 @@ const SQL = {
   crearGrupo:
     `INSERT INTO grupos (curso, nivel, nombre_grupo, docente, docente_id, modalidad,
                         hora_inicio, hora_fin, fecha_inicio, cupo_total, cupo_becas)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, LEAST(2, $10))
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::int, LEAST(2, $10::int))
      RETURNING id`,
 
   asignarDocente:
