@@ -15,11 +15,18 @@ const nombreCompleto = z.string({ message: 'Escribe tu nombre completo empezando
           'Escribe tu nombre completo empezando por apellidos.')
   .transform(mayusculas);
 
+// Los alumnos del IPN se registran con su correo institucional; docentes y externos pueden usar cualquiera.
+// El dominio se puede cambiar con la variable DOMINIO_CORREO_ALUMNO si hiciera falta.
+const DOMINIO_ALUMNO = (process.env.DOMINIO_CORREO_ALUMNO || 'alumno.ipn.mx').toLowerCase();
+const MENSAJE_DOMINIO = 'Los alumnos deben registrarse con su correo institucional (@' + DOMINIO_ALUMNO + ').';
+const correoAlumno = correo.refine((v) => !/^\S+@\S+\.\S+$/.test(v) || v.endsWith('@' + DOMINIO_ALUMNO), MENSAJE_DOMINIO);
+
 const base = { correo, password, nombreCompleto };
 
 const esquemas = {
   alumno: z.object({
     ...base,
+    correo: correoAlumno,
     boleta: z.string({ message: 'La boleta debe tener 10 dígitos.' })
       .trim().regex(/^\d{10}$/, 'La boleta debe tener 10 dígitos.'),
     carrera: z.string({ message: 'Elige tu carrera.' })
@@ -63,4 +70,4 @@ function validarLogin(cuerpo) {
   return { ok: true, datos: r.data };
 }
 
-module.exports = { validarRegistro, validarLogin };
+module.exports = { validarRegistro, validarLogin, DOMINIO_ALUMNO };

@@ -36,6 +36,7 @@ api('/api/catalogos/carreras').then((r) => {
 function validar(datos) {
   const f = [];
   if (!/^\S+@\S+\.\S+$/.test(datos.correo)) f.push('Escribe un correo válido.');
+  else if (datos.perfil === 'alumno' && !datos.correo.toLowerCase().endsWith('@alumno.ipn.mx')) f.push('Los alumnos deben registrarse con su correo institucional (@alumno.ipn.mx).');
   if (datos.password.length < 8) f.push('La contraseña necesita al menos 8 caracteres.');
   if (datos.nombreCompleto.split(/\s+/).filter(Boolean).length < 2) f.push('Escribe tu nombre completo empezando por apellidos.');
   if (datos.perfil === 'alumno' && !/^\d{10}$/.test(datos.boleta)) f.push('La boleta debe tener 10 dígitos.');

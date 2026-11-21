@@ -3,11 +3,16 @@ const dia = (iso) => String(iso).slice(0, 10).split('-').reverse().join('/');
 
 $('imprimir').addEventListener('click', () => window.print());
 
-(async () => {
+$('reintentar').addEventListener('click', () => cargarHoja());
+async function cargarHoja() {
+  $('error').hidden = true; $('reintentar').hidden = true;
   const s = await api('/api/auth/yo');
-  if (!s.ok) { location.href = '/login.html'; return; }
-  const r = await api('/api/documentos/hoja');
-  if (!r.ok) { const e = $('error'); e.textContent = (r.datos && r.datos.error) || 'No se pudo cargar la hoja.'; e.hidden = false; return; }
+  if (!s.ok && s.status !== 0) { location.href = '/login.html'; return; }
+  const r = s.ok ? await api('/api/documentos/hoja') : s;
+  if (!r.ok) {
+    const e = $('error'); e.textContent = (r.datos && r.datos.error) || 'No se pudo generar el comprobante.'; e.hidden = false;
+    $('reintentar').hidden = false; return;   // se puede volver a intentar sin recargar
+  }
   const h = r.datos;
   $('h-folio').textContent = h.folio;
   $('h-periodo').textContent = h.periodo;
@@ -30,4 +35,5 @@ $('imprimir').addEventListener('click', () => window.print());
   qr.addEventListener('load', () => { qr.hidden = false; });
   qr.src = '/api/documentos/qr.svg';
   $('hoja').hidden = false;
-})();
+}
+cargarHoja();

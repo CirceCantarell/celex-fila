@@ -107,7 +107,7 @@ function manejar(r, salio) {
   if (salio) { const m = el('p', 'mensaje ok', 'Tu turno fue liberado correctamente.'); $('caja').appendChild(m); }
 }
 
-async function consultar() { manejar(await api('/api/fila/mi-turno')); }
+async function consultar() { manejar(await api('/api/fila/mi-turno', { reintentos: 0 })); }
 
 (async () => {
   const u = await iniciarPagina(['alumno', 'externo']);

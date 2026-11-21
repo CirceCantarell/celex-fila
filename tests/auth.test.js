@@ -42,14 +42,14 @@ const usuario = (extra = {}) => ({ id: 1, correo: 'ana@x.mx', password_hash: 'h:
   activo: true, intentos_fallidos: 0, bloqueado_hasta: null, ...extra });
 const servicio = (repo) => crearAuthService({ repo, hasher, tokens, ahora });
 
-const alumno = { perfil: 'alumno', correo: ' ANA@x.mx ', password: 'Clave1234', nombreCompleto: 'hernandez cruz arantza',
+const alumno = { perfil: 'alumno', correo: ' ANA@alumno.ipn.mx ', password: 'Clave1234', nombreCompleto: 'hernandez cruz arantza',
   boleta: '2024350340', carrera: 'Computación' };
 
 // ---------- validaciones ----------
 test('registro de alumno valido: correo en minusculas y nombre en mayusculas', () => {
   const v = validarRegistro(alumno);
   assert.ok(v.ok);
-  assert.strictEqual(v.datos.correo, 'ana@x.mx');
+  assert.strictEqual(v.datos.correo, 'ana@alumno.ipn.mx');
   assert.strictEqual(v.datos.nombreCompleto, 'HERNANDEZ CRUZ ARANTZA');
 });
 
@@ -107,7 +107,7 @@ test('registrar cifra la contrasena y guarda el perfil', async () => {
 });
 
 test('registrar con correo repetido: 409', async () => {
-  const repo = repoFalso([usuario()]);
+  const repo = repoFalso([usuario({ correo: 'ana@alumno.ipn.mx' })]);
   await assert.rejects(servicio(repo).registrar(validarRegistro(alumno).datos),
     (e) => e.status === 409 && /correo/.test(e.mensaje));
 });
@@ -204,7 +204,7 @@ test('controlador: registro valido da 201; correo repetido da 409', async () => 
   const c = crearAuthController(servicio(repo));
   const r1 = resFalso(); await c.registro({ body: alumno }, r1);
   assert.strictEqual(r1.codigo, 201);
-  repo.usuarios.push(usuario());
+  repo.usuarios.push(usuario({ correo: 'ana@alumno.ipn.mx' }));
   const r2 = resFalso(); await c.registro({ body: alumno }, r2);
   assert.strictEqual(r2.codigo, 409);
 });
@@ -237,4 +237,12 @@ test('controlador: carreras y config', () => {
   assert.ok(r.cuerpo.carreras.includes('Computación'));
   const r2 = resFalso(); c.config({}, r2);
   assert.strictEqual(r2.cuerpo.demo, false);
+});
+
+test('alumno exige correo institucional; docente y externo aceptan cualquiera', () => {
+  const r = validarRegistro({ ...alumno, correo: 'ana@gmail.com' });
+  assert.ok(!r.ok); assert.deepStrictEqual(r.errores, ['Los alumnos deben registrarse con su correo institucional (@alumno.ipn.mx).']);
+  assert.ok(validarRegistro({ ...alumno, correo: 'ana@alumno.ipn.mx' }).ok);
+  assert.ok(!validarRegistro({ ...alumno, correo: 'ana@evil-alumno.ipn.mx' }).ok);
+  assert.ok(validarRegistro({ perfil: 'externo', correo: 'r@gmail.com', password: 'Clave1234', nombreCompleto: 'Perez Lopez Ana', telefono: '5512345678', ocupacion: 'Estudiante' }).ok);
 });

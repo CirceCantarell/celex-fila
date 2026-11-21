@@ -120,7 +120,7 @@ $('confirmar').addEventListener('click', async () => {
 });
 
 async function cargar(primera) {
-  const r = await api('/api/inscripcion/oferta');
+  const r = await api('/api/inscripcion/oferta', primera ? {} : { reintentos: 0 });
   if (r.status === 401) { location.href = '/login.html'; return; }
   if (!r.ok) {
     const e = (r.datos && r.datos.error) || 'No se pudo cargar la preinscripción.';

@@ -11,7 +11,8 @@ async function subir(tipo, archivo, boton) {
   boton.disabled = true;
   try {
     // el archivo viaja tal cual en el cuerpo de la peticion; el servidor revisa su contenido real
-    const r = await fetch('/api/documentos/' + tipo, { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/octet-stream' }, body: archivo });
+    const r = await fetchConReintentos('/api/documentos/' + tipo, { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/octet-stream' }, body: archivo });
+    if (!r) { aviso('No hubo conexión con el servidor. Tu archivo sigue seleccionado; vuelve a intentar.', false); boton.disabled = false; return; }
     let d = null; try { d = await r.json(); } catch (e) { /* sin cuerpo */ }
     if (!r.ok) { aviso((d && d.error) || 'No se pudo subir el archivo.', false); boton.disabled = false; return; }
     aviso('Archivo enviado. La administración lo revisará.', true);
