@@ -12,7 +12,8 @@ function crearFilaService({ repo, config }) {
       periodo: periodo && { nombre: periodo.nombre, estado: periodo.estado, fechaApertura: periodo.fechaApertura, fechaCierre: periodo.fechaCierre },
       inscrito: false,
       turno,
-      minutosTurno: config.MINUTOS_TURNO
+      minutosTurno: config.MINUTOS_TURNO,
+      minutosGracia: config.MINUTOS_ABANDONO
     };
   }
 
@@ -34,10 +35,11 @@ function crearFilaService({ repo, config }) {
       const turno = await repo.conCandado(async (c) => {
         const activo = await repo.turnoActivo(c, usuarioId);
         if (!activo) return null;
-        await repo.tocar(c, activo.id);
+        const reconectado = await repo.tocar(c, activo.id);
         await repo.avanzar(c, config);
         const d = await repo.detalleTurno(c, activo.id);
-        return d.estado === 'espera' || d.estado === 'atendiendo' ? armarTurno(d) : { numero: d.numero, estado: d.estado };
+        if (d.estado !== 'espera' && d.estado !== 'atendiendo') return { numero: d.numero, estado: d.estado };
+        return { ...armarTurno(d), reconectado };
       });
       if (turno) return vista(usuarioId, periodo, turno);
       const ultimo = await repo.ultimoTurno(usuarioId, periodo.fechaApertura);

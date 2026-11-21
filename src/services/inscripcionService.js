@@ -43,7 +43,7 @@ function crearInscripcionService({ repo, folio = () => 'INS-' + String(crypto.ra
       if (!periodo) throw new ErrorApp(409, 'No hay un periodo de preinscripción abierto.');
       if (await repo.yaInscrito(usuarioId, periodo.id)) throw new ErrorApp(409, 'Ya tienes una preinscripción en este periodo.');
       const aprobados = new Set(await repo.niveles_aprobados(usuarioId));
-      const grupos = (await repo.oferta()).map((g) => ({ ...conNombre(g), lugaresLibres: g.cupoTotal - g.cupoOcupado, becasLibres: g.cupoBecas - g.becasOcupadas, requisito: requisitoFaltante(g, aprobados) }));
+      const grupos = (await repo.oferta()).map((g) => ({ ...conNombre(g), lugaresLibres: g.cupoTotal - g.cupoOcupado, becasLibres: g.cupoBecas - g.becasOcupadas, requisito: g.cupoOcupado >= g.cupoTotal ? 'Sin cupo' : requisitoFaltante(g, aprobados) }));
       return { periodo: periodo.nombre, segundosRestantes: turno.segundosRestantes, puedeSolicitarBeca: rol === 'alumno', grupos };
     },
 

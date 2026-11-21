@@ -220,3 +220,12 @@ input.nota-doc { font: inherit; font-size: 13px; color: var(--navy); border: 2px
 .persona-cab { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
 .persona-der { display: flex; gap: 6px; flex-wrap: wrap; }
 @media (max-width: 700px) { .filtros { grid-template-columns: 1fr; } }
+
+/* Ventana de confirmacion y aviso de reconexion */
+.modal-fondo { position: fixed; inset: 0; background: rgba(20, 15, 60, .55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.modal { background: #fff; border: 3px solid #1b1647; border-radius: 16px; padding: 22px; max-width: 420px; width: 100%; text-align: center; }
+.banner-turno { background: #e4f6ee; border: 2px solid #0a7a5f; color: #075c47; border-radius: 10px; padding: 8px 12px; font-weight: 700; margin: 0 0 12px; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 0 0 14px; }
+.filtros label { display: flex; flex-direction: column; font-weight: 700; font-size: 14px; gap: 4px; }
+.filtros select { padding: 8px 10px; border: 2px solid #1b1647; border-radius: 10px; font: inherit; background: #fff; }

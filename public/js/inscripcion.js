@@ -26,11 +26,29 @@ function motivoBloqueo(g) {
   return null;
 }
 
+function horario(g) { const h = Number(g.horaInicio.slice(0, 2)); return h < 12 ? 'manana' : h < 18 ? 'tarde' : 'noche'; }
+function pasaFiltros(g) {
+  return (!$('f-idioma').value || g.curso === $('f-idioma').value) && (!$('f-nivel').value || g.nivelNombre === $('f-nivel').value) &&
+    (!$('f-modalidad').value || g.modalidad === $('f-modalidad').value) && (!$('f-horario').value || horario(g) === $('f-horario').value);
+}
+// Llena las listas de los filtros con lo que existe en la oferta (conserva lo elegido)
+function llenarFiltros() {
+  for (const [id, campo] of [['f-idioma', 'curso'], ['f-nivel', 'nivelNombre']]) {
+    const s = $(id), actual = s.value, vals = [...new Set(oferta.grupos.map((g) => g[campo]))];
+    if (vals.join('|') === [...s.options].slice(1).map((o) => o.value).join('|')) continue;   // sin cambios: no tocar el menu
+    s.innerHTML = ''; s.appendChild(new Option('Todos', ''));
+    for (const v of vals) s.appendChild(new Option(v, v));
+    s.value = vals.includes(actual) ? actual : '';
+  }
+}
+
 function pintarOferta() {
   const caja = $('oferta'); caja.innerHTML = '';
   const porIdioma = new Map();
-  for (const g of oferta.grupos) { if (!porIdioma.has(g.curso)) porIdioma.set(g.curso, []); porIdioma.get(g.curso).push(g); }
-  if (!oferta.grupos.length) caja.appendChild(el('p', 'vacio', 'Por ahora no hay grupos con lugares disponibles.'));
+  const visibles = oferta.grupos.filter(pasaFiltros);
+  for (const g of visibles) { if (!porIdioma.has(g.curso)) porIdioma.set(g.curso, []); porIdioma.get(g.curso).push(g); }
+  if (!oferta.grupos.length) caja.appendChild(el('p', 'vacio', 'Por ahora no hay grupos publicados.'));
+  else if (!visibles.length) caja.appendChild(el('p', 'vacio', 'Ningún grupo coincide con los filtros elegidos.'));
   for (const [idioma, lista] of porIdioma) {
     const t = el('article', 'tarjeta ancho idioma tabla-caja'); t.appendChild(el('h3', '', idioma));
     const tabla = el('table', 'tabla'); const cuerpo = el('tbody');
@@ -43,7 +61,7 @@ function pintarOferta() {
       const info = el('span'); info.textContent = nombre(g);
       if (motivo) { info.appendChild(el('br')); info.appendChild(el('span', 'nota-grupo', motivo)); tr.classList.add('choca'); }
       tr.append(td(caso), td(info), td(dias(g) + ' · ' + g.horaInicio + ' a ' + g.horaFin), td('Inicia ' + g.fechaInicio),
-        td(g.lugaresLibres + (g.lugaresLibres === 1 ? ' lugar' : ' lugares')));
+        td(g.lugaresLibres > 0 ? 'Disponible · ' + g.cupoOcupado + ' de ' + g.cupoTotal + ' ocupados (' + g.lugaresLibres + (g.lugaresLibres === 1 ? ' libre)' : ' libres)') : 'Sin cupo · ' + g.cupoOcupado + ' de ' + g.cupoTotal));
       cuerpo.appendChild(tr);
     }
     tabla.appendChild(cuerpo); t.appendChild(tabla); caja.appendChild(t);
@@ -110,7 +128,7 @@ async function cargar(primera) {
   }
   oferta = r.datos; restantes = oferta.segundosRestantes; marca = Date.now();
   for (const id of [...elegidos]) if (!oferta.grupos.some((g) => g.id === id)) elegidos.delete(id);   // ya sin lugar
-  pintarOferta(); contar();
+  llenarFiltros(); pintarOferta(); contar();
   if (primera || !elegidos.size) mostrar('paso-elegir');
 }
 
@@ -118,5 +136,8 @@ async function cargar(primera) {
   usuario = await iniciarPagina(['alumno', 'externo']);
   if (!usuario) return;
   await cargar(true);
+  for (const id of ['f-idioma', 'f-nivel', 'f-modalidad', 'f-horario']) $(id).addEventListener('change', () => { if (oferta) pintarOferta(); });
   setInterval(() => { if (oferta) contar(); }, 1000);
+  // Los cupos se refrescan solos cada 5 segundos mientras se eligen grupos
+  setInterval(() => { if (oferta && !$('paso-elegir').hidden) cargar(false); }, 5000);
 })();

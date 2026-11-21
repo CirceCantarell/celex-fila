@@ -12,4 +12,14 @@
     }
     cuerpo.appendChild(tr);
   }
+  const sit = r.ok ? r.datos.situacion || [] : [];
+  document.getElementById('vacio-situacion').hidden = sit.length > 0;
+  const cs = document.getElementById('situacion');
+  for (const s of sit) {
+    const tr = document.createElement('tr');
+    const pend = s.pendientes.length > 4 ? s.pendientes.slice(0, 4).join(', ') + '… (' + s.pendientes.length + ' en total)' : s.pendientes.join(', ');
+    const apr = s.aprobados.length ? s.aprobados.length + ' de ' + s.total + ': ' + s.aprobados.join(', ') : 'Ninguno';
+    for (const t of [s.curso, s.actual || 'Completado', apr, pend || 'Ninguno']) { const td = document.createElement('td'); td.textContent = t; tr.appendChild(td); }
+    cs.appendChild(tr);
+  }
 })();

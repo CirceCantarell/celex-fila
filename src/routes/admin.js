@@ -19,6 +19,7 @@ router.post('/grupos', c.crear);
 router.patch('/grupos/:id/docente', c.asignarDocente);
 router.get('/periodos', p.listar);
 router.post('/periodos', p.crear);
+router.patch('/periodos/:id/ajustar', p.ajustar);
 router.get('/inscripciones', documentoController.panel);
 router.post('/documentos/:id/revisar', documentoController.revisar);
 router.post('/liberar-vencidas', documentoController.liberarVencidas);

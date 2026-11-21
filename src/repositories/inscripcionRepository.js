@@ -24,7 +24,7 @@ const SQL = {
   oferta:
     `SELECT ${COLUMNAS_GRUPO}
        FROM grupos g
-      WHERE g.activo AND g.cupo_ocupado < g.cupo_total AND g.fecha_inicio >= CURRENT_DATE
+      WHERE g.activo AND g.fecha_inicio >= CURRENT_DATE
       ORDER BY g.curso, g.nivel, g.nombre_grupo`,
   gruposBloqueados:
     `SELECT ${COLUMNAS_GRUPO} FROM grupos g WHERE g.id = ANY($1::int[]) ORDER BY g.id FOR UPDATE`,

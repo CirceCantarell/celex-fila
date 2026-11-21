@@ -23,6 +23,12 @@
       <section id="paso-elegir" hidden>
         <p class="intro dim">Elige tus grupos: máximo uno por idioma, sin que se traslapen en horario y siempre que hayas aprobado el nivel anterior.
           Te quedan <b id="tiempo" class="cuenta-mini">--:--</b> de tu turno.</p>
+        <div class="filtros" id="filtros">
+          <label>Idioma <select id="f-idioma"><option value="">Todos</option></select></label>
+          <label>Nivel <select id="f-nivel"><option value="">Todos</option></select></label>
+          <label>Modalidad <select id="f-modalidad"><option value="">Todas</option><option value="intensivo">Intensivo</option><option value="sabatino">Sabatino</option></select></label>
+          <label>Horario <select id="f-horario"><option value="">Todos</option><option value="manana">Mañana (antes de 12:00)</option><option value="tarde">Tarde (12:00 a 17:59)</option><option value="noche">Noche (18:00 en adelante)</option></select></label>
+        </div>
         <div id="oferta"></div>
         <ul id="errores-elegir" class="errores"></ul>
         <div class="acciones"><button type="button" class="btn" id="revisar">Revisar mi preinscripción</button></div>

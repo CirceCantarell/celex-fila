@@ -121,7 +121,9 @@ function crearFilaRepository(pool) {
     },
     async tocar(c, id) {
       const r = (await c.query(SQL.tocar, [id])).rows[0];
-      if (r && r.estabaDesconectado) await c.query(SQL.log, [id, 'reconexion', 'Volvio a consultar la fila']);
+      const volvio = !!(r && r.estabaDesconectado);
+      if (volvio) await c.query(SQL.log, [id, 'reconexion', 'Volvio a consultar la fila']);
+      return volvio;
     },
     async avanzar(c, cfg) {
       await c.query(SQL.marcarDesconectados, [cfg.SEGUNDOS_DESCONEXION]);

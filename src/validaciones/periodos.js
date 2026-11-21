@@ -15,4 +15,15 @@ function validarPeriodo(cuerpo) {
   }
   return { ok: true, datos: r.data };
 }
-module.exports = { validarPeriodo };
+
+// Ajuste excepcional: las observaciones son obligatorias para dejar constancia del motivo
+const esquemaAjuste = esquema.omit({ nombre: true }).extend({
+  observaciones: z.string({ message: 'Escribe el motivo del ajuste.' }).trim().min(5, 'Escribe el motivo del ajuste.').max(500, 'Las observaciones son demasiado largas.')
+});
+function validarAjuste(cuerpo) {
+  const r = esquemaAjuste.safeParse(cuerpo || {});
+  if (!r.success) return { ok: false, errores: [...new Set(r.error.issues.map((i) => i.message))] };
+  if (new Date(r.data.fechaCierre) <= new Date(r.data.fechaApertura)) return { ok: false, errores: ['El cierre debe ser después de la apertura.'] };
+  return { ok: true, datos: r.data };
+}
+module.exports = { validarPeriodo, validarAjuste };

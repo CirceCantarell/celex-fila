@@ -41,8 +41,18 @@ function tarjeta(d) {
     const f = document.createElement('input'); f.type = 'file'; f.accept = '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png';
     f.setAttribute('aria-label', 'Archivo para ' + d.etiqueta);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-mini'; b.textContent = d.subido ? 'Subir de nuevo' : 'Subir';
+    b.disabled = true;
+    const info = document.createElement('span'); info.className = 'nota-grupo';
+    const quitar = document.createElement('button'); quitar.type = 'button'; quitar.className = 'btn btn-sec btn-mini'; quitar.textContent = 'Quitar'; quitar.hidden = true;
+    // antes de enviar se muestra el nombre del archivo y se puede cambiar o quitar
+    f.addEventListener('change', () => {
+      const a = f.files[0];
+      info.textContent = a ? a.name + ' (' + (a.size / 1024 / 1024 >= 1 ? (a.size / 1024 / 1024).toFixed(1) + ' MB' : Math.ceil(a.size / 1024) + ' KB') + ')' : '';
+      b.disabled = !a; quitar.hidden = !a;
+    });
+    quitar.addEventListener('click', () => { f.value = ''; info.textContent = ''; b.disabled = true; quitar.hidden = true; });
     b.addEventListener('click', () => subir(d.tipo, f.files[0], b));
-    cont.append(f, b); t.appendChild(cont);
+    cont.append(f, info, quitar, b); t.appendChild(cont);
   }
   return t;
 }
