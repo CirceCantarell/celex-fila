@@ -1,4 +1,4 @@
-// Menu lateral compartido. Cada pagina define <body data-activo="..."> y <div id="lateral">.
+// Menu lateral compartido. Cada pagina define <body data-activo="..."> y <aside id="lateral">.
 const ICONOS = {
   inicio: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
   fila: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a3 3 0 100-6M21 20c0-2.5-1.5-4.6-4-5.5"/>',
@@ -31,25 +31,53 @@ function pintarLateral(usuario, activo) {
   const cont = document.getElementById('lateral');
   cont.className = 'lateral';
   cont.innerHTML = '';
-  const marca = document.createElement('div'); marca.className = 'marca'; marca.textContent = 'Inscribe';
-  const ins = document.createElement('span'); ins.className = 'insignia'; ins.textContent = ETIQUETAS[usuario.rol] || usuario.rol;
-  const nav = document.createElement('nav'); nav.className = 'menu';
-  const lista = usuario.rol === 'administrador' ? [['inicio', 'Panel', '/admin.html'], ['documentos', 'Revisión de documentos', '/revision.html'], ['inscripcion', 'Inscritos', '/inscritos.html']]
-    : usuario.rol === 'docente' ? [['inicio', 'Mis grupos', '/docente.html']] : ENLACES;
+
+  const marca = document.createElement('div');
+  marca.className = 'marca';
+  marca.innerHTML = 'Inscribe<span class="submarca">CELEX · ESIME Culhuacán</span>';
+
+  const ins = document.createElement('span');
+  ins.className = 'insignia';
+  ins.textContent = ETIQUETAS[usuario.rol] || usuario.rol;
+
+  const info = document.createElement('div');
+  info.className = 'usuario-lateral';
+  info.textContent = usuario.nombreCompleto || usuario.correo || '';
+
+  const nav = document.createElement('nav');
+  nav.className = 'menu';
+  nav.setAttribute('aria-label', 'Navegación principal');
+
+  const lista = usuario.rol === 'administrador'
+    ? [['inicio', 'Panel', '/admin.html'], ['documentos', 'Revisión de documentos', '/revision.html'], ['inscripcion', 'Inscritos', '/inscritos.html']]
+    : usuario.rol === 'docente'
+      ? [['inicio', 'Mis grupos', '/docente.html']]
+      : ENLACES;
+
   for (const [clave, texto, href] of lista) {
     const a = document.createElement('a');
     a.href = href;
-    if (clave === activo || usuario.rol === 'docente') a.className = 'activo';
+    if (clave === activo || usuario.rol === 'docente') {
+      a.className = 'activo';
+      a.setAttribute('aria-current', 'page');
+    }
     a.innerHTML = icono(clave) + '<span></span>';
     a.querySelector('span').textContent = texto;
     nav.appendChild(a);
   }
-  const pie = document.createElement('div'); pie.className = 'lateral-pie';
-  const salir = document.createElement('button'); salir.type = 'button';
+
+  const pie = document.createElement('div');
+  pie.className = 'lateral-pie';
+  const salir = document.createElement('button');
+  salir.type = 'button';
   salir.innerHTML = icono('salir') + '<span>Cerrar sesión</span>';
-  salir.addEventListener('click', async () => { await api('/api/auth/logout', { method: 'POST' }); location.href = '/login.html'; });
+  salir.addEventListener('click', async () => {
+    await api('/api/auth/logout', { method: 'POST' });
+    location.href = '/login.html';
+  });
   pie.appendChild(salir);
-  cont.append(marca, ins, nav, pie);
+
+  cont.append(marca, ins, info, nav, pie);
 }
 
 async function iniciarPagina(rolesPermitidos) {
