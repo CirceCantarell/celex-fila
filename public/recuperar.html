@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscribe | Recuperar contraseña</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="pagina-auth">
+  <main class="auth">
+    <section class="hero">
+      <span class="etiqueta">IPN · ESIME Culhuacán · CELEX</span>
+      <h1>Recupera el acceso a tu cuenta.</h1>
+      <p>Solicita un código de verificación de un solo uso a tu correo registrado para establecer una contraseña nueva de forma segura.</p>
+    </section>
+
+    <section class="tarjeta formulario">
+      <h2>Restablecer contraseña</h2>
+      <form id="form-solicitud" novalidate>
+        <label for="correo-rec">Correo electrónico registrado</label>
+        <input id="correo-rec" type="email" autocomplete="email" placeholder="usuario@alumno.ipn.mx" required>
+        <div class="acciones">
+          <button class="btn" type="submit">Enviar código de verificación</button>
+          <a class="btn btn-sec" href="login.html">Volver al acceso</a>
+        </div>
+      </form>
+
+      <p id="aviso-neutro" class="mensaje ok" hidden>
+        Si el correo está asociado a una cuenta activa, recibirás un código de un solo uso con vigencia limitada.
+      </p>
+
+      <form id="form-restablecer" hidden novalidate style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--borde)">
+        <label for="codigo">Código de verificación</label>
+        <input id="codigo" type="text" inputmode="numeric" maxlength="12" placeholder="Ingresa el código recibido">
+
+        <label for="nueva-pass">Nueva contraseña (mínimo 8 caracteres)</label>
+        <div class="campo-password">
+          <input id="nueva-pass" type="password" autocomplete="new-password">
+          <button type="button" class="btn btn-sec btn-mini" data-toggle="nueva-pass">Ver</button>
+        </div>
+
+        <label for="confirma-pass">Confirmar nueva contraseña</label>
+        <div class="campo-password">
+          <input id="confirma-pass" type="password" autocomplete="new-password">
+          <button type="button" class="btn btn-sec btn-mini" data-toggle="confirma-pass">Ver</button>
+        </div>
+
+        <ul id="errores-rec" class="errores"></ul>
+        <div class="acciones">
+          <button class="btn" type="submit">Guardar nueva contraseña</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="js/recuperar.js"></script>
+</body>
+</html>

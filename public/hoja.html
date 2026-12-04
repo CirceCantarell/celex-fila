@@ -3,46 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hoja de registro | Inscribe</title>
+  <title>Inscribe | Hoja de registro CELEX</title>
   <link rel="stylesheet" href="css/app.css">
-  <link rel="stylesheet" href="css/hoja.css">
 </head>
-<body class="hoja-pagina">
-  <div class="no-imprimir barra-hoja">
-    <button class="btn" type="button" id="imprimir">Descargar PDF / Imprimir</button>
-    <a href="documentos.html">Volver a mis documentos</a>
+<body class="hoja" data-solo-impresion="1">
+  <div class="barra-hoja" id="toolbar">
+    <button class="btn" type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+    <a class="btn btn-sec" href="documentos.html">Volver a mis documentos</a>
   </div>
-  <p id="error" class="mensaje mal" hidden></p>
-  <div class="no-imprimir barra-hoja"><button class="btn" type="button" id="reintentar" hidden>Volver a intentar</button></div>
-  <section class="hoja" id="hoja" hidden>
-    <header>
-      <h1>Hoja de registro</h1>
-      <p>Fila Virtual CELEX · ESIME Culhuacán</p>
+  <p id="msg" class="mensaje" hidden></p>
+
+  <main class="papel" id="contenido" hidden>
+    <header class="encabezado-hoja">
+      <div>
+        <p class="sello-hoja">Instituto Politécnico Nacional · ESIME Culhuacán · CELEX</p>
+        <h1 style="margin:0">Hoja de registro</h1>
+        <p class="dim" style="margin:.25rem 0 0">Periodo <b id="periodo"></b></p>
+      </div>
+      <div class="bloque-folio">
+        <div><small>Folio de preinscripción</small><p class="folio" id="folio"></p></div>
+        <div id="qr"></div>
+      </div>
     </header>
-    <div class="hoja-cabeza">
-      <dl>
-        <dt>Folio</dt><dd id="h-folio"></dd>
-        <dt>Periodo</dt><dd id="h-periodo"></dd>
-        <dt>Nombre</dt><dd id="h-nombre"></dd>
-        <dt>Correo</dt><dd id="h-correo"></dd>
-        <dt>Boleta</dt><dd id="h-boleta"></dd>
-        <dt>Carrera</dt><dd id="h-carrera"></dd>
-        <dt>Teléfono</dt><dd id="h-telefono"></dd>
-        <dt>Beca</dt><dd id="h-beca"></dd>
-      </dl>
-      <img id="h-qr" alt="Código QR de la preinscripción" width="130" height="130" hidden>
-    </div>
-    <h2>Grupos preinscritos</h2>
-    <table class="tabla">
-      <thead><tr><th>Idioma y nivel</th><th>Grupo</th><th>Modalidad</th><th>Horario</th><th>Inicio</th></tr></thead>
-      <tbody id="h-grupos"></tbody>
+
+    <dl class="datos-hoja" id="persona"></dl>
+    <p id="beca" class="nota-beca" hidden><b>Inscripción con beca:</b> este lugar queda sujeto a la aprobación de tu kardex.</p>
+
+    <h2>Grupos elegidos</h2>
+    <table class="tabla-hoja">
+      <thead><tr><th>Idioma y nivel</th><th>Grupo</th><th>Modalidad y horario</th><th>Inicio</th><th>Docente</th></tr></thead>
+      <tbody id="grupos"></tbody>
     </table>
-    <div class="firmas">
-      <div><span></span>Firma de la persona</div>
-      <div><span></span>Sello de la administración</div>
-    </div>
-    <p class="nota-hoja">Llena a mano, firma y súbela en la sección Documentos dentro del plazo.</p>
-  </section>
+
+    <footer class="firmas-hoja">
+      <div class="linea-firma">Firma del solicitante</div>
+      <div class="linea-firma">Sello y validación CELEX ESIME Culhuacán</div>
+    </footer>
+  </main>
+
   <script src="js/api.js"></script>
   <script src="js/hoja.js"></script>
 </body>

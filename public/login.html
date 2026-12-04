@@ -3,36 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inscribe | Inicia sesión</title>
+  <title>Inscribe | CELEX ESIME Culhuacán</title>
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body class="pagina-auth">
   <main class="auth">
     <section class="hero">
-      <span class="etiqueta">Inscribe</span>
-      <h1>Tu lugar en el curso, sin madrugar.</h1>
-      <p>Entra con tu correo y te llevamos directo a tu perfil.</p>
+      <span class="etiqueta">IPN · ESIME Culhuacán · CELEX</span>
+      <h1>Inscríbete a tu idioma sin hacer fila afuera.</h1>
+      <p>Toma tu turno virtual en el Centro de Lenguas Extranjeras, elige tus grupos sin traslapes y sube tus documentos desde cualquier dispositivo.</p>
     </section>
 
     <section class="tarjeta formulario">
-      <h2>Inicia sesión</h2>
-      <p id="aviso" class="aviso" hidden></p>
+      <h2>Iniciar sesión</h2>
       <form id="form-login" novalidate>
         <label for="correo">Correo electrónico</label>
-        <input id="correo" type="email" autocomplete="username">
+        <input id="correo" type="email" autocomplete="email" placeholder="usuario@alumno.ipn.mx">
+
         <label for="password">Contraseña</label>
         <div class="campo-password">
           <input id="password" type="password" autocomplete="current-password">
           <button type="button" id="ver" class="btn btn-sec btn-mini">Ver</button>
         </div>
+
+        <div class="enlaces-auth">
+          <label class="check" style="margin-top:0"><input id="recordar" type="checkbox"> Mantener mi sesión iniciada</label>
+          <a href="recuperar.html">¿Olvidaste tu contraseña?</a>
+        </div>
+        <small class="nota-grupo">Si activas esta opción, tu sesión permanecerá abierta hasta que pulses «Cerrar sesión». No la uses en equipos compartidos.</small>
+
         <ul id="errores" class="errores"></ul>
-        <div class="acciones"><button class="btn" type="submit" id="entrar">Iniciar sesión</button></div>
+
+        <div class="acciones">
+          <button class="btn" type="submit" id="entrar">Iniciar sesión</button>
+          <a class="btn btn-sec" href="registro.html">Crea tu cuenta</a>
+        </div>
       </form>
-      <p class="enlaces">
-        <a href="proximamente.html?s=recuperar">¿Olvidaste tu contraseña?</a><br>
-        ¿Primera vez? <a href="registro.html">Crea tu cuenta</a>
-      </p>
-      <p id="demo" class="demo" hidden>Pruebas: alumno@demo.mx, docente@demo.mx, externo@demo.mx (Demo1234) o admin@demo.mx (Admin1234)</p>
+
+      <details id="bloque-demo" class="demo" hidden>
+        <summary>Entrar con cuenta de prueba</summary>
+        <div id="cuentas-demo" class="cuentas-demo"></div>
+      </details>
     </section>
   </main>
   <script src="js/api.js"></script>
