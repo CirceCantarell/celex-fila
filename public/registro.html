@@ -7,57 +7,51 @@
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body class="pagina-auth">
-  <main class="auth">
-    <section class="hero">
-      <span class="etiqueta">Inscribe</span>
-      <h1>Crea tu cuenta en un minuto.</h1>
-      <p>Elige tu perfil y solo te pedimos los datos que le corresponden.</p>
-    </section>
+  <header class="top-header">
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 19V5C4 3.89543 4.89543 3 6 3H9V21H6C4.89543 21 4 20.1046 4 19Z" fill="#b49257"/>
+        <path d="M10 3H14V21H10V3Z" fill="#0b1e36"/>
+        <path d="M15 4.5L18.5 3L20 19.5L16.5 21L15 4.5Z" fill="#b49257" opacity="0.8"/>
+      </svg>
+      <div class="brand-text">Inscribe</div>
+      <div class="brand-sub">CELEX<span>ESIME Culhuacán</span></div>
+    </div>
+    <a href="login.html" class="help-link">
+      Volver al acceso
+    </a>
+  </header>
 
-    <section class="tarjeta formulario">
-      <h2>Registro</h2>
-      <form id="form-registro" novalidate>
+  <main class="auth" style="grid-template-columns: 1fr; max-width: 620px; padding: 2rem;">
+    <section class="tarjeta formulario" style="padding: 1rem;">
+      <a href="login.html" class="help-link" style="display: inline-flex; margin-bottom: 1rem;">
+        ← Volver al acceso
+      </a>
+      <span class="dim" style="display: block; font-size: 0.8rem; letter-spacing: 0.05em; font-weight: 700; color: var(--gold-oscuro);">INSCRIBE · CELEX</span>
+      <h1 style="margin-top: 0.25rem; font-size: 2rem;">Crea tu cuenta</h1>
+      <p>Elige tu perfil para ver los datos y documentos que te corresponden.</p>
+
+      <form id="form-registro" novalidate style="margin-top: 1.5rem;">
+        <label for="rol">Perfil</label>
+        <select id="rol" required>
+          <option value="" disabled selected>Selecciona tu perfil</option>
+          <option value="alumno">Alumno IPN</option>
+          <option value="externo">Externo</option>
+        </select>
+
         <label for="correo">Correo electrónico</label>
-        <input id="correo" type="email" autocomplete="email">
-        <small class="nota-grupo" id="ayuda-correo">Alumnos: usa tu correo institucional (@alumno.ipn.mx). Docentes y externos: cualquier correo.</small>
+        <input id="correo" type="email" autocomplete="email" placeholder="nombre@correo.com">
 
         <label for="password">Contraseña (mínimo 8 caracteres)</label>
         <div class="campo-password">
-          <input id="password" type="password" autocomplete="new-password">
+          <input id="password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
           <button type="button" id="ver" class="btn btn-sec btn-mini">Ver</button>
         </div>
 
-        <label class="opcion activa"><input type="radio" name="perfil" value="alumno" checked><span class="punto"></span>
-          <span><b>Alumno del IPN</b><small>Estudias en el Instituto Politécnico Nacional.</small></span></label>
-        <label class="opcion"><input type="radio" name="perfil" value="docente"><span class="punto"></span>
-          <span><b>Docente</b><small>Impartes clase en el CELEX.</small></span></label>
-        <label class="opcion"><input type="radio" name="perfil" value="externo"><span class="punto"></span>
-          <span><b>Externo</b><small>No perteneces al IPN.</small></span></label>
-
-        <label for="nombre">Nombre completo (empieza por apellidos)</label>
-        <input id="nombre" type="text" placeholder="Apellido paterno, materno y nombre(s)" autocomplete="name">
-
-        <div data-perfil="alumno">
-          <label for="boleta">Boleta (10 dígitos)</label>
-          <input id="boleta" type="text" inputmode="numeric" maxlength="10">
-          <label for="carrera">Carrera</label>
-          <select id="carrera"></select>
-        </div>
-        <div data-perfil="docente" hidden>
-          <label for="empleado">Número de empleado</label>
-          <input id="empleado" type="text" maxlength="20">
-        </div>
-        <div data-perfil="externo" hidden>
-          <label for="telefono">Teléfono (10 dígitos)</label>
-          <input id="telefono" type="tel" inputmode="numeric" maxlength="10">
-          <label for="ocupacion">Ocupación</label>
-          <input id="ocupacion" type="text" maxlength="80">
-        </div>
-
         <ul id="errores" class="errores"></ul>
-        <div class="acciones">
-          <button class="btn" type="submit" id="crear">Crear cuenta</button>
-          <a class="btn btn-sec" href="login.html" style="text-decoration:none">Ya tengo cuenta</a>
+
+        <div class="acciones" style="margin-top: 1.75rem;">
+          <button class="btn" type="submit" id="registrar" style="width: 100%; padding: 0.8rem;">Crear cuenta</button>
         </div>
       </form>
     </section>
