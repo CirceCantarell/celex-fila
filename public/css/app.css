@@ -1,51 +1,53 @@
 /* ==========================================================================
    INSCRIBE — CELEX ESIME Culhuacán (IPN)
-   Sistema de diseño institucional (SRS v1.7 · Guinda IPN + Accesibilidad)
+   Sistema de diseño natural/elegante (Navy, Dorado Suave, Beige, Marfil y Pizarra)
    ========================================================================== */
 
 :root {
-  /* Paleta institucional IPN / ESIME Culhuacán */
-  --guinda: #6c1d45;
-  --guinda-oscuro: #4a112e;
-  --guinda-medio: #8a2759;
-  --guinda-suave: #fbf2f6;
-  --guinda-borde: #e5c3d3;
+  /* Paleta Natural y Sofisticada */
+  --navy: #0b1e36;
+  --navy-oscuro: #061120;
+  --navy-medio: #1e3a5f;
+  --gold: #b49257; /* Dorado suave/quemado */
+  --gold-oscuro: #8c6f3d;
+  --gold-suave: #f7f3eb; /* Beige muy claro/marfil */
+  --gold-borde: #decbb7;
 
-  /* Superficies y neutros */
-  --fondo: #f5f3f4;
+  /* Superficies y neutros naturales */
+  --fondo: #f4efea; /* Beige piedra */
   --superficie: #ffffff;
-  --superficie-alt: #faf8f9;
-  --borde: #e3dcdf;
-  --borde-fuerte: #cbbec4;
+  --superficie-alt: #faf7f2; /* Marfil */
+  --borde: #e3ddd5;
+  --borde-fuerte: #c7bdaf;
 
   /* Tipografía y contraste */
-  --texto: #1d181b;
-  --texto-sec: #52464c;
-  --texto-tenue: #76686f;
+  --texto: #1f1f1f;
+  --texto-sec: #475569; /* Gris pizarra */
+  --texto-tenue: #707070;
 
   /* Estados semánticos */
-  --verde-bg: #e7f6ee;
-  --verde-txt: #14633b;
-  --verde-borde: #b6e2cb;
+  --verde-bg: #eaf4ec;
+  --verde-txt: #1e4e2c;
+  --verde-borde: #c8e2ce;
 
-  --amarillo-bg: #fef6e4;
-  --amarillo-txt: #8a5300;
-  --amarillo-borde: #f5d89a;
+  --amarillo-bg: #faf3e5;
+  --amarillo-txt: #7f5a23;
+  --amarillo-borde: #ebd3ac;
 
-  --rojo-bg: #fdecec;
-  --rojo-txt: #9e1c24;
-  --rojo-borde: #f4b8bc;
+  --rojo-bg: #f8eaea;
+  --rojo-txt: #6e1a24;
+  --rojo-borde: #e6c8cb;
 
   /* Geometría y elevación */
-  --radio-sm: 8px;
-  --radio: 12px;
-  --radio-lg: 16px;
-  --sombra-sm: 0 1px 3px rgba(29, 24, 27, 0.05), 0 1px 2px rgba(29, 24, 27, 0.04);
-  --sombra: 0 6px 20px rgba(74, 17, 46, 0.07), 0 2px 6px rgba(29, 24, 27, 0.04);
-  --sombra-lg: 0 18px 40px rgba(74, 17, 46, 0.14);
+  --radio-sm: 4px;
+  --radio: 8px; /* Esquinas más estilizadas y rectas según mockup */
+  --radio-lg: 12px;
+  --sombra-sm: 0 1px 3px rgba(11, 30, 54, 0.05);
+  --sombra: 0 4px 12px rgba(11, 30, 54, 0.06);
+  --sombra-lg: 0 12px 36px rgba(11, 30, 54, 0.1);
 
   --fuente: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --fuente-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fuente-serif: "Playfair Display", "Georgia", serif; /* Elegant Serif for key headings */
 }
 
 *,
@@ -72,7 +74,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--guinda);
+  outline: 3px solid var(--gold);
   outline-offset: 2px;
 }
 
@@ -82,38 +84,45 @@ body {
 }
 
 a {
-  color: var(--guinda);
+  color: var(--navy-medio);
   text-underline-offset: 3px;
+  text-decoration: underline;
+  text-decoration-color: var(--gold-borde);
+  transition: text-decoration-color 0.15s ease;
 }
 
 a:hover {
-  color: var(--guinda-oscuro);
+  color: var(--gold-oscuro);
+  text-decoration-color: var(--gold);
 }
 
 h1, h2, h3 {
   margin: 0 0 0.5rem;
-  color: var(--texto);
-  letter-spacing: -0.02em;
-  line-height: 1.22;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
 }
 
 h1 {
-  font-size: 1.65rem;
-  font-weight: 750;
-}
-
-h2 {
-  font-size: 1.18rem;
+  font-family: var(--fuente-serif);
+  font-size: 2.1rem;
   font-weight: 700;
 }
 
+h2 {
+  font-family: var(--fuente-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
 h3 {
-  font-size: 1.02rem;
-  font-weight: 650;
+  font-size: 1.15rem;
+  font-weight: 600;
 }
 
 p {
   margin: 0 0 0.85rem;
+  color: var(--texto-sec);
 }
 
 p:last-child {
@@ -126,13 +135,66 @@ p:last-child {
 }
 
 .dim {
-  color: var(--texto-sec);
+  color: var(--texto-tenue);
 }
 
 /* ==========================================================================
-   1. ESTRUCTURA PRINCIPAL DE LA APP (Sidebar + Contenido)
+   1. CABECERAS Y NAVEGACIÓN COMPARTIDA (Navbar & Sidebar)
    ========================================================================== */
 
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.95rem 1.75rem;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+}
+
+.top-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.top-header .brand-text {
+  font-family: var(--fuente);
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--navy);
+}
+
+.top-header .brand-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--texto-sec);
+  border-left: 1px solid var(--borde-fuerte);
+  padding-left: 0.55rem;
+  line-height: 1.15;
+}
+
+.top-header .brand-sub span {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 400;
+}
+
+.top-header .help-link {
+  font-size: 0.86rem;
+  color: var(--texto-sec);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+}
+
+.top-header .help-link:hover {
+  color: var(--gold-oscuro);
+}
+
+/* Lateral (Dashboard) */
 .app {
   display: grid;
   grid-template-columns: 268px minmax(0, 1fr);
@@ -141,7 +203,7 @@ p:last-child {
 
 #lateral,
 .lateral {
-  background: linear-gradient(180deg, var(--guinda-oscuro) 0%, var(--guinda) 100%);
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-oscuro) 100%);
   color: #ffffff;
   padding: 1.5rem 1rem 1.25rem;
   display: flex;
@@ -151,7 +213,7 @@ p:last-child {
   top: 0;
   height: 100vh;
   overflow-y: auto;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .lateral .marca {
@@ -169,7 +231,7 @@ p:last-child {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.74);
+  color: var(--gold);
   margin-top: 0.2rem;
 }
 
@@ -182,16 +244,16 @@ p:last-child {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(180, 146, 87, 0.2);
+  color: var(--gold-suave);
+  border: 1px solid rgba(180, 146, 87, 0.3);
 }
 
 .lateral .usuario-lateral {
   margin: 0 0.45rem 0.45rem;
   padding: 0.55rem 0.7rem;
   border-radius: var(--radio-sm);
-  background: rgba(0, 0, 0, 0.16);
+  background: rgba(0, 0, 0, 0.2);
   font-size: 0.78rem;
   color: rgba(255, 255, 255, 0.9);
   line-height: 1.35;
@@ -212,7 +274,7 @@ p:last-child {
   width: 100%;
   padding: 0.66rem 0.85rem;
   border-radius: var(--radio-sm);
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
   font-size: 0.91rem;
   font-weight: 550;
@@ -237,22 +299,22 @@ p:last-child {
 
 .lateral a:hover,
 .lateral button:hover {
-  background: rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.06);
   color: #ffffff;
 }
 
 .lateral a.activo,
 .lateral a[aria-current="page"] {
-  background: #ffffff;
-  color: var(--guinda-oscuro);
+  background: var(--gold-suave);
+  color: var(--navy);
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--sombra);
 }
 
 .lateral-pie {
   margin-top: auto;
   padding-top: 0.85rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .contenido {
@@ -278,20 +340,16 @@ p:last-child {
 body.pagina-auth {
   min-height: 100vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  background:
-    radial-gradient(circle at 12% 18%, rgba(108, 29, 69, 0.09) 0%, transparent 42%),
-    radial-gradient(circle at 88% 82%, rgba(74, 17, 46, 0.08) 0%, transparent 45%),
-    var(--fondo);
+  flex-direction: column;
+  background: var(--superficie-alt);
 }
 
 main.auth {
   width: 100%;
-  max-width: 1020px;
+  max-width: 1080px;
+  margin: 2.5rem auto;
   display: grid;
-  grid-template-columns: 1fr 1.08fr;
+  grid-template-columns: 1.15fr 1fr;
   background: var(--superficie);
   border-radius: var(--radio-lg);
   overflow: hidden;
@@ -299,66 +357,70 @@ main.auth {
   box-shadow: var(--sombra-lg);
 }
 
+/* El Hero con el filtro del sunset de image_15.png */
 main.auth .hero {
-  background: linear-gradient(155deg, var(--guinda-oscuro) 0%, var(--guinda) 62%, var(--guinda-medio) 100%);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: #ffffff;
   padding: 2.75rem 2.5rem;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   position: relative;
 }
 
-main.auth .hero::after {
+main.auth .hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
-  background-size: 20px 20px;
-  pointer-events: none;
+  background: linear-gradient(135deg, rgba(11, 30, 54, 0.4) 0%, rgba(11, 30, 54, 0.8) 100%);
+  z-index: 1;
 }
 
 main.auth .hero > * {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
-.etiqueta {
+.etiqueta-gold {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   align-self: flex-start;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.76rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radio-sm);
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  margin-bottom: 1.1rem;
+  background: rgba(180, 146, 87, 0.15);
+  color: var(--gold-suave);
+  border: 1px solid rgba(180, 146, 87, 0.35);
+  margin-bottom: 1.25rem;
 }
 
 main.auth .hero h1 {
   color: #ffffff;
-  font-size: 1.92rem;
-  margin-bottom: 0.85rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+  font-family: var(--fuente-serif);
+  line-height: 1.2;
+  margin-bottom: 0.65rem;
 }
 
 main.auth .hero p {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 0.97rem;
-  line-height: 1.6;
+  color: var(--gold-suave);
+  font-size: 0.93rem;
+  opacity: 0.95;
 }
 
 main.auth .tarjeta.formulario {
   border: none;
   border-radius: 0;
   box-shadow: none;
-  padding: 2.5rem;
-  max-height: 92vh;
-  overflow-y: auto;
+  padding: 3rem 2.5rem;
+  background: var(--superficie);
 }
 
 .enlaces-auth {
@@ -372,7 +434,7 @@ main.auth .tarjeta.formulario {
 }
 
 /* ==========================================================================
-   3. TARJETAS, RETÍCULAS Y INDICADORES DE FILA VIRTUAL
+   3. TARJETAS, RETÍCULAS Y FILAS VIRTUALES
    ========================================================================== */
 
 .grid {
@@ -392,7 +454,7 @@ main.auth .tarjeta.formulario {
 }
 
 .grid .tarjeta:hover {
-  border-color: var(--guinda-borde);
+  border-color: var(--gold-borde);
   box-shadow: var(--sombra);
 }
 
@@ -403,23 +465,23 @@ main.auth .tarjeta.formulario {
 
 .numero-grande,
 .turno-numero {
-  font-family: var(--fuente-mono);
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: var(--guinda);
+  font-family: var(--fuente-serif);
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: var(--navy);
   line-height: 1.1;
   margin: 0.25rem 0;
 }
 
 /* ==========================================================================
-   4. FORMULARIOS, INPUTS Y SELECTORES DE PERFIL
+   4. FORMULARIOS, SELECTORES Y CONTROLES ACTIVOS (image_19.png)
    ========================================================================== */
 
 label {
   display: block;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  color: var(--texto);
+  color: var(--texto-sec);
   margin: 0.95rem 0 0.35rem;
 }
 
@@ -452,8 +514,8 @@ input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--guinda);
-  box-shadow: 0 0 0 3px rgba(108, 29, 69, 0.15);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(180, 146, 87, 0.15);
 }
 
 input:disabled,
@@ -477,7 +539,7 @@ select:disabled {
   display: block;
   margin-top: 0.3rem;
   font-size: 0.8rem;
-  color: var(--texto-sec);
+  color: var(--texto-tenue);
 }
 
 .check {
@@ -487,14 +549,16 @@ select:disabled {
   margin-top: 0.9rem;
   font-weight: 500;
   cursor: pointer;
+  font-size: 0.88rem;
 }
 
 .check input[type="checkbox"] {
   width: 1rem;
   height: 1rem;
-  accent-color: var(--guinda);
+  accent-color: var(--navy);
 }
 
+/* Tarjetas radio de selección de perfil en registro.html */
 label.opcion {
   display: flex;
   align-items: flex-start;
@@ -509,12 +573,12 @@ label.opcion {
 }
 
 label.opcion:hover {
-  border-color: var(--guinda-borde);
+  border-color: var(--gold-borde);
 }
 
 label.opcion.activa {
-  background: var(--guinda-suave);
-  border-color: var(--guinda);
+  background: var(--gold-suave);
+  border-color: var(--gold);
 }
 
 label.opcion input[type="radio"] {
@@ -535,7 +599,7 @@ label.opcion .punto {
 }
 
 label.opcion.activa .punto {
-  border-color: var(--guinda);
+  border-color: var(--gold);
 }
 
 label.opcion.activa .punto::after {
@@ -543,7 +607,7 @@ label.opcion.activa .punto::after {
   position: absolute;
   inset: 3px;
   border-radius: 50%;
-  background: var(--guinda);
+  background: var(--gold);
 }
 
 label.opcion span b {
@@ -556,17 +620,18 @@ label.opcion span small {
   display: block;
   font-size: 0.8rem;
   font-weight: 400;
-  color: var(--texto-sec);
+  color: var(--texto-tenue);
 }
 
+/* Solicitud de beca en inscripcion.html */
 .check-beca {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
   padding: 1rem 1.2rem;
   margin: 0 0 1.15rem;
-  background: var(--guinda-suave);
-  border: 1px solid var(--guinda-borde);
+  background: var(--gold-suave);
+  border: 1px solid var(--gold-borde);
   border-radius: var(--radio);
   cursor: pointer;
 }
@@ -575,13 +640,13 @@ label.opcion span small {
   width: 1.15rem;
   height: 1.15rem;
   margin-top: 0.2rem;
-  accent-color: var(--guinda);
+  accent-color: var(--navy);
   flex-shrink: 0;
 }
 
 .check-beca b {
   display: block;
-  color: var(--guinda-oscuro);
+  color: var(--navy-oscuro);
   font-size: 0.95rem;
 }
 
@@ -592,6 +657,7 @@ label.opcion span small {
   margin-top: 0.15rem;
 }
 
+/* Formulario horizontal en admin.html */
 .form-linea {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -613,7 +679,7 @@ label.opcion span small {
 }
 
 /* ==========================================================================
-   5. BOTONES
+   5. BOTONES Y ACCIONES
    ========================================================================== */
 
 .acciones {
@@ -634,18 +700,17 @@ label.opcion span small {
   font-size: 0.92rem;
   font-weight: 650;
   color: #ffffff;
-  background: var(--guinda);
-  border: 1px solid var(--guinda);
+  background: var(--navy);
+  border: 1px solid var(--navy);
   border-radius: var(--radio-sm);
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .btn:hover:not(:disabled) {
-  background: var(--guinda-oscuro);
-  border-color: var(--guinda-oscuro);
-  color: #ffffff;
+  background: var(--navy-oscuro);
+  border-color: var(--navy-oscuro);
 }
 
 .btn:disabled {
@@ -655,14 +720,14 @@ label.opcion span small {
 
 .btn-sec {
   background: var(--superficie);
-  color: var(--guinda);
-  border-color: var(--guinda-borde);
+  color: var(--navy-medio);
+  border-color: var(--borde-fuerte);
 }
 
 .btn-sec:hover:not(:disabled) {
-  background: var(--guinda-suave);
-  border-color: var(--guinda);
-  color: var(--guinda-oscuro);
+  background: var(--gold-suave);
+  border-color: var(--gold);
+  color: var(--navy);
 }
 
 .btn-mini {
@@ -682,9 +747,9 @@ label.opcion span small {
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 700;
-  background: var(--guinda-suave);
-  color: var(--guinda);
-  border: 1px solid var(--guinda-borde);
+  background: var(--gold-suave);
+  color: var(--gold-oscuro);
+  border: 1px solid var(--gold-borde);
 }
 
 .pastilla-verde {
@@ -711,9 +776,9 @@ label.opcion span small {
   font-size: 0.92rem;
   font-weight: 500;
   margin: 0.85rem 0 1.1rem;
-  background: var(--guinda-suave);
-  color: var(--guinda-oscuro);
-  border: 1px solid var(--guinda-borde);
+  background: var(--gold-suave);
+  color: var(--navy);
+  border: 1px solid var(--gold-borde);
 }
 
 .mensaje.ok {
@@ -796,7 +861,7 @@ ul.errores li {
 }
 
 .pestana.activa {
-  background: var(--guinda);
+  background: var(--navy);
   color: #ffffff;
 }
 
@@ -809,12 +874,12 @@ ul.errores li {
   border-radius: 999px;
   font-size: 0.76rem;
   font-weight: 700;
-  background: rgba(29, 24, 27, 0.08);
+  background: rgba(11, 30, 54, 0.08);
   color: inherit;
 }
 
 .pestana.activa .contador {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.18);
   color: #ffffff;
 }
 
@@ -842,8 +907,8 @@ ul.errores li {
 }
 
 .tabla thead {
-  background: var(--guinda-suave);
-  border-bottom: 1px solid var(--guinda-borde);
+  background: var(--gold-suave);
+  border-bottom: 1px solid var(--gold-borde);
 }
 
 .tabla th {
@@ -853,7 +918,7 @@ ul.errores li {
   font-weight: 750;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  color: var(--guinda-oscuro);
+  color: var(--navy-medio);
 }
 
 .tabla td {
@@ -885,7 +950,7 @@ dialog.modal {
 }
 
 dialog.modal::backdrop {
-  background: rgba(29, 24, 27, 0.52);
+  background: rgba(11, 30, 54, 0.52);
   backdrop-filter: blur(2px);
 }
 
@@ -899,7 +964,7 @@ details.demo {
 details.demo summary {
   cursor: pointer;
   font-weight: 650;
-  color: var(--guinda);
+  color: var(--gold-oscuro);
 }
 
 .cuentas-demo {
@@ -948,7 +1013,7 @@ main.papel {
   align-items: flex-start;
   gap: 1.5rem;
   padding-bottom: 1.25rem;
-  border-bottom: 3px solid var(--guinda);
+  border-bottom: 3px solid var(--gold);
 }
 
 .sello-hoja {
@@ -956,7 +1021,7 @@ main.papel {
   font-weight: 750;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--guinda);
+  color: var(--gold-oscuro);
   margin-bottom: 0.35rem;
 }
 
@@ -965,8 +1030,8 @@ main.papel {
   align-items: center;
   gap: 1rem;
   padding: 0.65rem 0.9rem;
-  background: var(--guinda-suave);
-  border: 1px solid var(--guinda-borde);
+  background: var(--gold-suave);
+  border: 1px solid var(--gold-borde);
   border-radius: var(--radio-sm);
   flex-shrink: 0;
 }
@@ -983,7 +1048,7 @@ main.papel {
   font-family: var(--fuente-mono);
   font-size: 1.05rem;
   font-weight: 800;
-  color: var(--guinda-oscuro);
+  color: var(--navy-oscuro);
   margin: 0.1rem 0 0;
 }
 
@@ -1019,9 +1084,9 @@ main.papel {
 .nota-beca {
   padding: 0.75rem 1rem;
   border-radius: var(--radio-sm);
-  background: var(--guinda-suave);
-  border: 1px solid var(--guinda-borde);
-  color: var(--guinda-oscuro);
+  background: var(--gold-suave);
+  border: 1px solid var(--gold-borde);
+  color: var(--navy-oscuro);
   font-size: 0.88rem;
   margin-bottom: 1.1rem;
 }
@@ -1041,8 +1106,8 @@ main.papel {
 }
 
 .tabla-hoja th {
-  background: var(--guinda-suave);
-  color: var(--guinda-oscuro);
+  background: var(--gold-suave);
+  color: var(--navy-oscuro);
   font-weight: 700;
 }
 
